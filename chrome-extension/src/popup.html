@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>MCP AI Task Delegator</title>
+  <style>
+    body {
+      width: 400px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+    
+    h1 {
+      font-size: 16px;
+      margin: 0 0 15px 0;
+      color: #333;
+      text-align: center;
+    }
+    
+    .section {
+      margin-bottom: 15px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    textarea, input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    
+    textarea {
+      height: 80px;
+      resize: vertical;
+    }
+    
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    
+    button:hover {
+      background-color: #45a049;
+    }
+    
+    button.secondary {
+      background-color: #2196F3;
+    }
+    
+    button.secondary:hover {
+      background-color: #1976D2;
+    }
+    
+    .status {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      display: none;
+    }
+    
+    .status.success {
+      background-color: #dff0d8;
+      color: #3c763d;
+      display: block;
+    }
+    
+    .status.error {
+      background-color: #f2dede;
+      color: #a94442;
+      display: block;
+    }
+    
+    .task-info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+    
+    .tabs {
+      display: flex;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ccc;
+    }
+    
+    .tab {
+      padding: 8px 16px;
+      cursor: pointer;
+      background-color: #f1f1f1;
+      border: 1px solid #ccc;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      margin-right: 2px;
+    }
+    
+    .tab.active {
+      background-color: white;
+      font-weight: bold;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .task-history {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+    
+    .task-item {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      font-size: 12px;
+    }
+    
+    .task-item:last-child {
+      border-bottom: none;
+    }
+    
+    .task-item.status-processing { color: #ff9800; }
+    .task-item.status-completed { color: #4CAF50; }
+    .task-item.status-failed { color: #f44336; }
+    .task-item.status-queued { color: #2196F3; }
+  </style>
+</head>
+<body>
+  <h1>MCP AI Task Delegator</h1>
+  
+  <div class="tabs">
+    <div class="tab active" data-tab="submit">Submit Task</div>
+    <div class="tab" data-tab="history">History</div>
+    <div class="tab" data-tab="settings">Settings</div>
+  </div>
+  
+  <div id="submit-tab" class="tab-content active">
+    <div class="section">
+      <label for="taskInput">Task to delegate:</label>
+      <textarea id="taskInput" placeholder="Enter your task for chat.z.ai..."></textarea>
+    </div>
+    
+    <div class="section">
+      <label for="prioritySelect">Priority:</label>
+      <select id="prioritySelect">
+        <option value="low">Low</option>
+        <option value="normal" selected>Normal</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    
+    <button id="submitBtn">Submit Task</button>
+  </div>
+  
+  <div id="history-tab" class="tab-content">
+    <h3>Recent Tasks</h3>
+    <div id="taskHistory" class="task-history">
+      <!-- Task history will be populated here -->
+      <div class="task-item">No tasks yet</div>
+    </div>
+    <button id="refreshHistoryBtn" class="secondary">Refresh History</button>
+  </div>
+  
+  <div id="settings-tab" class="tab-content">
+    <h3>Configuration</h3>
+    <div class="section">
+      <label for="timeoutInput">Timeout (ms):</label>
+      <input type="number" id="timeoutInput" value="1200000" min="30000">
+    </div>
+    <button id="saveSettingsBtn" class="secondary">Save Settings</button>
+  </div>
+  
+  <div id="statusMessage" class="status"></div>
+  
+  <div id="taskInfo" class="task-info">
+    Active tasks: <span id="activeCount">0</span> | 
+    Queue: <span id="queueCount">0</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

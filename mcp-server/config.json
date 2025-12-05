@@ -1,0 +1,36 @@
+{
+  "timeouts": {
+    "pageLoad": 30000,
+    "copyButton": 1200000,
+    "taskExecution": 1200000
+  },
+  "selectors": {
+    "chatInput": "textarea#chat-input",
+    "copyButton": "button.copy-response-button",
+    "sendButton": "button svg.size-4\\.25"
+  },
+  "jsonOutput": {
+    "directory": "./responses",
+    "mode": "single",
+    "filename": "response_{taskId}.json"
+  },
+  "advanced": {
+    "debugMode": false
+  },
+  "dedicatedWindow": {
+    "create": true,
+    "title": "MCP AI Task Delegator",
+    "position": {
+      "x": 100,
+      "y": 100
+    },
+    "size": {
+      "width": 1200,
+      "height": 800
+    }
+  },
+  "retry": {
+    "maxAttempts": 3,
+    "baseDelay": 2000
+  }
+}

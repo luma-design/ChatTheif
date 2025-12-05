@@ -1,0 +1,14 @@
+{
+  "task_id": "e6c5ce80-3d10-4038-8b49-d2f1a5d64c8f",
+  "status": "failed",
+  "timestamp": "2025-10-31T04:00:11.907Z",
+  "execution_time_ms": 1658,
+  "response_text": null,
+  "metadata": {
+    "tab_id": 864889201,
+    "window_id": 864889199,
+    "completion_time": "2025-10-31T04:00:11.907Z",
+    "timestamp": 1761883211907
+  },
+  "error": "Chat input field not found after trying all selectors"
+}

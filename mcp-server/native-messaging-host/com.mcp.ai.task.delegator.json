@@ -1,0 +1,9 @@
+{
+  "name": "com.mcp.ai.task.delegator",
+  "description": "MCP AI Task Delegator Native Messaging Host",
+  "path": "F:\\ChatTheif\\mcp-server\\native-messaging-host\\host.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://fcfedcobljbcihaepneehomnjbonaffg/"
+  ]
+}

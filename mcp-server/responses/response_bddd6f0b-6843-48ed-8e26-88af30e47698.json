@@ -1,0 +1,14 @@
+{
+  "task_id": "bddd6f0b-6843-48ed-8e26-88af30e47698",
+  "status": "failed",
+  "timestamp": "2025-10-31T03:26:07.452Z",
+  "execution_time_ms": 4625,
+  "response_text": null,
+  "metadata": {
+    "tab_id": 864889155,
+    "window_id": 864889154,
+    "completion_time": "2025-10-31T03:26:07.451Z",
+    "timestamp": 1761881167451
+  },
+  "error": "Send button not found after trying all selectors"
+}

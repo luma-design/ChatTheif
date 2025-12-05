@@ -1,0 +1,17 @@
+{
+  "name": "chatthief-testing",
+  "version": "1.0.0",
+  "description": "Testing suite for ChatThief extension",
+  "scripts": {
+    "test": "node playwright-test.js",
+    "test:debug": "PWDEBUG=1 node playwright-test.js",
+    "install:playwright": "npm install @playwright/test playwright"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "playwright": "^1.56.1"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
